@@ -1,7 +1,10 @@
 from flask import Flask, render_template, jsonify
 import os
 
-app = Flask(__name__, template_folder='../templates')
+# Get the absolute path to the templates directory
+template_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'templates')
+
+app = Flask(__name__, template_folder=template_dir)
 
 # Simulated data for executive dashboard
 def generate_executive_data():
@@ -150,6 +153,5 @@ def get_employee_data():
     """API endpoint for employee dashboard data"""
     return jsonify(generate_employee_data())
 
-# Vercel serverless function handler
-def handler(request):
-    return app(request)
+# This is required for Vercel to work with Flask
+# The variable name must match what Vercel expects
